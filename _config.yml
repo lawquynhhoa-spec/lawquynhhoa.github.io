@@ -1,14 +1,11 @@
 title: "Bùi Quỳnh Hoa | Legal & Compliance Portfolio"
 description: "Legal & Compliance, Corporate Governance and Legal Digital Transformation"
-url: "https://lawquynhhoa.github.io"
-baseurl: ""
-
+url: "https://lawquynhoa-spec.github.io"
+baseurl: "/lawquynhoa.github.io"
 markdown: kramdown
 permalink: /articles/:year/:month/:day/:title/
-
 plugins:
   - jekyll-feed
-
 collections:
   articles:
     output: true
