@@ -1,0 +1,145 @@
+```html
+---
+layout: default
+title: Articles
+permalink: /articles/
+---
+
+<style>
+  .blog-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 55px 24px 80px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263238;
+  }
+
+  .blog-back {
+    display: inline-block;
+    margin-bottom: 35px;
+    color: #536d8a;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .blog-heading {
+    color: #183153;
+    font-size: 38px;
+    margin: 0 0 12px;
+  }
+
+  .blog-intro {
+    color: #687787;
+    margin-bottom: 40px;
+    font-size: 16px;
+  }
+
+  .article-card {
+    padding: 25px 0;
+    border-bottom: 1px solid #e1e5ea;
+  }
+
+  .article-card h2 {
+    margin: 0 0 10px;
+    font-size: 23px;
+    line-height: 1.4;
+  }
+
+  .article-card h2 a {
+    color: #183153;
+    text-decoration: none;
+  }
+
+  .article-card h2 a:hover {
+    color: #54799e;
+  }
+
+  .article-date {
+    color: #87919c;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  .article-description {
+    color: #526273;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .article-tags {
+    margin-top: 12px;
+    color: #71869c;
+    font-size: 13px;
+  }
+
+  .blog-footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e5ea;
+    color: #87919c;
+    font-size: 13px;
+    text-align: center;
+  }
+</style>
+
+<div class="blog-container">
+
+  <a class="blog-back" href="{{ '/' | relative_url }}">
+    ← Back to Portfolio
+  </a>
+
+  <h1 class="blog-heading">Legal Articles</h1>
+
+  <p class="blog-intro">
+    Practical insights and professional perspectives on Legal,
+    Compliance, Corporate Governance and Legal Digital Transformation.
+  </p>
+
+  {% assign articles = site.posts | sort: "date" | reverse %}
+
+  {% if articles.size > 0 %}
+
+    {% for article in articles %}
+      <article class="article-card">
+
+        <h2>
+          <a href="{{ article.url | relative_url }}">
+            {{ article.title }}
+          </a>
+        </h2>
+
+        <div class="article-date">
+          {{ article.date | date: "%B %d, %Y" }}
+        </div>
+
+        {% if article.description %}
+          <p class="article-description">
+            {{ article.description }}
+          </p>
+        {% else %}
+          <p class="article-description">
+            {{ article.excerpt | strip_html | truncate: 180 }}
+          </p>
+        {% endif %}
+
+        {% if article.categories %}
+          <div class="article-tags">
+            {{ article.categories | join: " · " }}
+          </div>
+        {% endif %}
+
+      </article>
+    {% endfor %}
+
+  {% else %}
+
+    <p>Articles will be published here soon.</p>
+
+  {% endif %}
+
+  <footer class="blog-footer">
+    © {{ site.time | date: "%Y" }} Bùi Quỳnh Hoa · Legal & Compliance
+  </footer>
+
+</div>
+```
