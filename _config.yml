@@ -6,7 +6,3 @@ markdown: kramdown
 permalink: /articles/:year/:month/:day/:title/
 plugins:
   - jekyll-feed
-collections:
-  articles:
-    output: true
-    permalink: /articles/:name/
